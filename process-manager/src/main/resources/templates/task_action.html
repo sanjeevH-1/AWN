@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Task Action</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; max-width: 800px; }
+        .section { background: #f9f9f9; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        .btn { padding: 10px 20px; color: white; border: none; cursor: pointer; font-size: 16px; margin-right: 10px;}
+        .btn-approve { background-color: #28a745; }
+        .btn-return { background-color: #dc3545; }
+        textarea { width: 100%; height: 80px; }
+    </style>
+</head>
+<body>
+
+<h2>Artwork Approval Task</h2>
+
+<div class="section">
+    <h3>Request Details</h3>
+    <p><strong>Item Code:</strong> <span th:text="${header.itemCd}"></span></p>
+    <p><strong>Version:</strong> <span th:text="${header.versionNo}"></span></p>
+    <p><strong>Description:</strong> <span th:text="${header.changeDesc}"></span></p>
+    <p><strong>Attachment:</strong>
+        <a th:href="@{/artwork/download/{id}(id=${header.awpmchangeid})}"
+           th:text="${header.attachName}"
+           target="_blank"
+           style="color: blue; text-decoration: underline;">
+            Download File
+        </a>
+    </p>
+</div>
+
+<div class="section">
+    <h3>Your Decision</h3>
+    <form method="post">
+        <input type="hidden" name="taskId" th:value="${task.awpmchangedtid}" />
+        <div style="background: #fff; padding: 10px; border: 1px solid #ccc; margin-bottom: 15px;"
+             th:if="${not #lists.isEmpty(checklists)}">
+
+            <h4>Mandatory Checklist</h4>
+            <div th:each="item : ${checklists}">
+                <label style="font-weight: normal;">
+                    <input type="checkbox" name="checkedIds"
+                           th:value="${item.txId}"
+                           th:checked="${item.isChecked}" />
+
+                    <span th:text="${item.description}">Check Item</span>
+                </label>
+            </div>
+        </div>
+        <label>Remarks:</label>
+        <textarea name="remarks" required placeholder="Enter remarks here..."></textarea>
+
+
+        <button type="submit" class="btn btn-approve"
+                th:formaction="@{/artwork/task/approve}">
+            Approve & Forward
+        </button>
+
+        <button type="submit" class="btn btn-return"
+                th:formaction="@{/artwork/task/return}">
+            Return to Previous
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

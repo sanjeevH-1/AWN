@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Generate Artwork Process</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; max-width: 600px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="date"], textarea, select {
+            width: 100%; padding: 8px; box-sizing: border-box;
+        }
+        .btn {
+            background-color: #28a745; color: white; padding: 10px 15px;
+            border: none; cursor: pointer; font-size: 16px;
+        }
+        .btn:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+
+<h2>Generate Artwork Process</h2>
+
+<div style="background: #f4f4f4; padding: 10px; margin-bottom: 20px;">
+    <strong>Item Code:</strong> <span th:text="${item.itemCd}"></span><br>
+    <strong>Item Name:</strong> <span th:text="${item.itemName}"></span>
+</div>
+
+<form th:action="@{/artwork/save-process}" th:object="${changeRequest}" method="post" enctype="multipart/form-data">
+
+    <input type="hidden" th:field="*{awfgid}" />
+    <input type="hidden" th:field="*{itemCd}" />
+
+    <div class="form-group">
+        <label>Is New Item?</label>
+        <select th:field="*{isNew}">
+            <option value="0">No (Modification)</option>
+            <option value="1">Yes (New Introduction)</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Version Number:</label>
+        <input type="text" th:field="*{versionNo}" placeholder="e.g., v1.0" required />
+    </div>
+
+    <div class="form-group">
+        <label>Change Description:</label>
+        <textarea th:field="*{changeDesc}" rows="4" required></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Requested By:</label>
+        <input type="text" th:field="*{requestedBy}" required />
+    </div>
+
+    <div class="form-group">
+        <label>Upload Artwork File:</label>
+        <input type="file" name="file" required />
+    </div>
+
+    <button type="submit" class="btn">Save & Generate Process</button>
+</form>
+
+</body>
+</html>

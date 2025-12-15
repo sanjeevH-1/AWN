@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Artwork Initiation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .btn {
+            background-color: #007bff; color: white; padding: 5px 10px;
+            text-decoration: none; border-radius: 4px; border: none; cursor: pointer;
+        }
+        .btn:hover { background-color: #0056b3; }
+        .status-1 { color: green; font-weight: bold; } /* Open */
+        .status-3 { color: orange; font-weight: bold; } /* Change Request */
+        .status-5 { color: blue; font-weight: bold; } /* Approved */
+    </style>
+</head>
+<body>
+
+<h2>Pending Artwork Initiation List</h2>
+
+<table>
+    <thead>
+    <tr>
+        <th>Item Code</th>
+        <th>Item Name</th>
+        <th>Status</th>
+        <th style="width: 250px;">Actions</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${fgItems}">
+        <td th:text="${item.itemCd}">VN0001</td>
+        <td th:text="${item.itemName}">Product Name</td>
+
+        <td>
+            <span th:if="${item.status == 1}" class="status-1">New (Open)</span>
+            <span th:if="${item.status == 3}" class="status-3">Under Revision</span>
+            <span th:if="${item.status == 5}" class="status-5">Approved</span>
+            <span th:if="${item.status != 1 and item.status != 3 and item.status != 5}"
+                  th:text="${item.status}"></span>
+        </td>
+
+        <td>
+            <form th:action="@{/artwork/initiate}" method="post"
+                  th:if="${item.status == 1 or item.status == 3}"
+                  style="display: inline-block; margin-right: 5px;">
+
+                <input type="hidden" name="itemCd" th:value="${item.itemCd}" />
+                <button type="submit" class="btn">Initiate</button>
+            </form>
+
+            <a th:href="@{/artwork/generate-process(awfgid=${item.awfgid})}"
+               th:if="${item.status == 3}"
+               class="btn"
+               style="background-color: #17a2b8; text-decoration: none; display: inline-block;">
+                Generate Process
+            </a>
+
+            <span th:if="${item.status == 5}" style="color: grey;">Completed</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
